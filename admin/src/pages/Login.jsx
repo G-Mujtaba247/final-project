@@ -65,7 +65,7 @@ export default function Login() {
                 </div>
 
                 <div className="p-8 sm:p-10">
-                    <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[380px]">
+                    <div className="mx-auto flex w-full max-w-[380px] flex-col justify-center space-y-6">
                         <div className="flex flex-col space-y-2 text-center">
                             <h1 className="text-3xl font-semibold tracking-tight text-slate-950">Admin sign in</h1>
                             <p className="text-sm text-slate-500">Enter your admin credentials to access the dashboard.</p>

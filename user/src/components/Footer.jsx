@@ -9,7 +9,7 @@ const Footer = () => {
         <footer className="w-full bg-primary text-white">
             <div className="mx-auto max-w-7xl px-6 py-16 md:px-10">
                 <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-                    <div className="space-y-5 md:col-span-4">
+                    <div className="space-y-5 md:col-span-5 lg:col-span-4">
                         <div className="flex items-center gap-3">
                             <img src="logo.png" alt="Explore Pakistan logo" className='h-12 w-12 rounded-full object-cover md:h-14 md:w-14'
                                 onError={(e) => { e.target.style.display = 'none'; }}
@@ -38,7 +38,7 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:col-span-5">
+                    <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:col-span-7 lg:col-span-5">
                         <div>
                             <h3 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Explore</h3>
                             <ul className="space-y-3 text-sm text-slate-300">
@@ -71,7 +71,7 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    <div className="md:col-span-3">
+                    <div className="md:col-span-12 lg:col-span-3">
                         <h3 className="mb-2 text-sm font-bold uppercase tracking-wider text-white">Newsletter</h3>
                         <p className="mb-5 text-xs leading-relaxed text-slate-300">Get the latest tour updates and travel advice delivered to your inbox.</p>
                         <div className="flex flex-col gap-2">
@@ -79,7 +79,7 @@ const Footer = () => {
                                 <input
                                     type="email"
                                     placeholder="Your email"
-                                    className="flex-1 rounded-xl border border-white/10 bg-white/10 px-4 py-2.5 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/50"
+                                    className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/10 px-4 py-2.5 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/50"
                                 />
                                 <Button className="shrink-0 rounded-xl bg-secondary px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-secondary/90">
                                     Go

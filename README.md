@@ -7,6 +7,9 @@ The repository contains two Vite/React applications and an Express/MongoDB API:
 - `admin/` — administration portal
 - `server/` — API, authentication, and persistence
 
+All three applications, including `server/`, are tracked directly in this
+repository; cloning the repository does not require initializing a submodule.
+
 ## Local development
 
 Use three terminals from the repository root:
