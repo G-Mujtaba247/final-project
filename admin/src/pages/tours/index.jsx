@@ -100,7 +100,7 @@ export default function ToursPage() {
             } else {
                 alert("Failed to delete");
             }
-        } catch {
+        } catch (error) {
             alert(error.response?.data?.message || "Error deleting tour");
         }
     };
@@ -166,7 +166,7 @@ export default function ToursPage() {
             } else {
                 alert(res.data.message);
             }
-        } catch (error) {
+        } catch {
             alert("Results: Failed to save tour");
         } finally {
             setLoading(false);
