@@ -33,8 +33,7 @@ const ForgotPassword = () => {
       } else {
         setError(res.data.message || "Failed to send OTP.");
       }
-    } catch (error) {
-      console.error("Failed to send password reset OTP:", error);
+    } catch {
       setError(error.response?.data?.message || "An error occurred. Please try again.");
     } finally {
       setIsLoading(false);
@@ -58,8 +57,7 @@ const ForgotPassword = () => {
       } else {
         setError(res.data.message || "Invalid OTP.");
       }
-    } catch (error) {
-      console.error("Failed to verify password reset OTP:", error);
+    } catch {
       setError(error.response?.data?.message || "An error occurred. Please try again.");
     } finally {
       setIsLoading(false);
@@ -83,8 +81,7 @@ const ForgotPassword = () => {
       } else {
         setError(res.data.message || "Failed to reset password.");
       }
-    } catch (error) {
-      console.error("Failed to reset password:", error);
+    } catch {
       setError(error.response?.data?.message || "An error occurred. Please try again.");
     } finally {
       setIsLoading(false);

@@ -47,8 +47,7 @@ export default function Signup() {
             } else {
                 setError(res.data.message || "Registration failed.")
             }
-        } catch (err) {
-            console.error("Admin signup error:", err)
+        } catch {
             setError("Registration failed. Please try again.")
         } finally {
             setIsLoading(false)

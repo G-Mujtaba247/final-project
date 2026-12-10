@@ -24,8 +24,7 @@ export default function Contact() {
                         setFaqs(response.data.contact[0].faqs);
                     }
                 }
-            } catch (error) {
-                console.log("Error fetching contact details:", error);
+            } catch {
                 toast.error("Failed to fetch contact details");
             }
         }
@@ -61,8 +60,7 @@ export default function Contact() {
                     toast.error("Failed to create contact information");
                 }
             }
-        } catch (error) {
-            console.log("Error: ", error);
+        } catch {
             toast.error("An error occurred while saving contact information");
         }
     }

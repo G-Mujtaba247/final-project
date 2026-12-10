@@ -26,8 +26,8 @@ const Navbar = () => {
   let user = null;
   try {
     user = userString ? JSON.parse(userString) : null;
-  } catch (error) {
-    console.error("Unable to read signed-in user data:", error);
+  } catch {
+    user = null;
   }
   const userName = user?.name ? user.name.split(" ")[0] : null;
   const [dynamicPages, setDynamicPages] = useState([]);
@@ -45,8 +45,8 @@ const Navbar = () => {
           );
           setDynamicPages(filtered);
         }
-      } catch (error) {
-        console.error("Error fetching dynamic pages for Navbar:", error);
+      } catch {
+        setDynamicPages([]);
       }
     };
     fetchPages();
@@ -61,6 +61,9 @@ const Navbar = () => {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-primary/10 bg-[rgba(255,255,255,0.82)] backdrop-blur-xl shadow-[0_10px_30px_rgba(15,23,42,0.04)]">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-primary">
+        Skip to main content
+      </a>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 md:px-10">
         <button type="button" className="flex items-center gap-3 text-left" onClick={() => navigate("/")}>
           <img

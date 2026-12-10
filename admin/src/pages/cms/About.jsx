@@ -31,8 +31,7 @@ export default function About() {
                         setPreview(response.data.about[0].file);
                     }
                 }
-            } catch (error) {
-                console.log("Error fetching about data: ", error);
+            } catch {
                 toast.error("Failed to fetch About Us data");
             }
         }
@@ -99,8 +98,7 @@ export default function About() {
                 }
             }
 
-        } catch (error) {
-            console.log("Error saving about data: ", error);
+        } catch {
             toast.error("An error occurred while saving");
         }
     }

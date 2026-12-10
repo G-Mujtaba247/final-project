@@ -84,10 +84,6 @@ const SignUp = () => {
       const status = err.response?.status;
       const serverMessage = err.response?.data?.message;
 
-      console.error("Registration request failed:", {
-        status,
-        code: err.code,
-      });
 
       if (status === 404) {
         setError("The registration service could not be found. Check the API URL and make sure the server is running.");

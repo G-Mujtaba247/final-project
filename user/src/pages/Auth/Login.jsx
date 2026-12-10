@@ -62,9 +62,8 @@ const Login = () => {
       } else {
         setError(res.data.message);
       }
-    } catch (err) {
+    } catch {
       setError("Login failed. Please try again.");
-      console.error(err);
     } finally {
       setIsLoading(false);
     }

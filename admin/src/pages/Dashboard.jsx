@@ -54,7 +54,6 @@ export default function Dashboard() {
                     setError(bookingsRes.data?.message || "Unable to load bookings.");
                 }
             } catch (err) {
-                console.error("Failed to fetch dashboard data", err);
 
                 if (axios.isAxiosError(err) && err.response) {
                     if (err.response.status === 401) {
@@ -112,7 +111,16 @@ export default function Dashboard() {
     ];
 
     if (loading) {
-        return <div className="p-8">Loading dashboard data...</div>;
+        return (
+            <div className="space-y-6" role="status" aria-label="Loading dashboard">
+                <div className="h-32 animate-pulse rounded-[2rem] bg-slate-200" />
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                    {[0, 1, 2, 3].map((item) => (
+                        <div key={item} className="h-36 animate-pulse rounded-[1.75rem] bg-slate-200" />
+                    ))}
+                </div>
+            </div>
+        );
     }
 
     return (
@@ -138,8 +146,11 @@ export default function Dashboard() {
             </section>
 
             {error && (
-                <div className="rounded-3xl border border-rose-200 bg-rose-50 px-6 py-4 text-sm text-rose-700">
-                    {error}
+                <div className="flex flex-col gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700 sm:flex-row sm:items-center sm:justify-between" role="alert">
+                    <span>{error}</span>
+                    <button type="button" onClick={() => window.location.reload()} className="rounded-lg border border-rose-300 bg-white px-3 py-2 font-semibold text-rose-700 hover:bg-rose-100">
+                        Try again
+                    </button>
                 </div>
             )}
 
@@ -166,8 +177,11 @@ export default function Dashboard() {
                         <CardTitle>Revenue overview</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="h-[240px] rounded-[1.25rem] border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-slate-500">
-                            Chart placeholder for future analytics
+                        <div className="flex h-[240px] items-center justify-center rounded-[1.25rem] border border-dashed border-slate-200 bg-slate-50 p-8 text-center text-slate-500">
+                            <div>
+                                <p className="font-semibold text-slate-700">Analytics overview</p>
+                                <p className="mt-2 text-sm">Booking trends will appear here as activity is recorded.</p>
+                            </div>
                         </div>
                     </CardContent>
                 </Card>

@@ -34,8 +34,8 @@ export default function HomeEditor() {
         { id: 3, title: 'Safety First', description: 'We prioritize your safety above all else.', icon: '🛡️' },
     ]);
     const [testimonials, setTestimonials] = useState([
-        { id: 1, name: 'Alice Walker', rating: 5, comment: 'The trip to Skardu was magical! Highly recommended.' },
-        { id: 2, name: 'David Chen', rating: 5, comment: 'Great organization and support throughout the tour.' },
+        { id: 1, name: 'Ayesha Malik', rating: 5, comment: 'The Skardu itinerary was seamless, with thoughtful stops and excellent local guidance.' },
+        { id: 2, name: 'Omar Siddiqui', rating: 5, comment: 'Clear communication, reliable transfers, and a genuinely memorable northern Pakistan experience.' },
     ]);
 
     const [activeTab, setActiveTab] = useState('hero');

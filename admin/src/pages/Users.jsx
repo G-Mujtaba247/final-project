@@ -38,17 +38,19 @@ import { Badge } from "@/components/ui/badge"
 export default function UsersPage() {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [filter, setFilter] = useState("");
 
     useEffect(() => {
         const fetchUsers = async () => {
             try {
+                setError("");
                 const res = await axios.get(`${HOST}/users`);
                 if (res.data.status) {
                     setUsers(res.data.users);
                 }
-            } catch (error) {
-                console.error("Failed to fetch users:", error);
+            } catch {
+                setError("We couldn't load users. Check your connection and try again.");
             } finally {
                 setLoading(false);
             }
@@ -62,11 +64,22 @@ export default function UsersPage() {
     );
 
     if (loading) {
-        return <div className="p-8">Loading users...</div>;
+        return (
+            <div className="space-y-6" role="status" aria-label="Loading users">
+                <div className="h-24 animate-pulse rounded-[2rem] bg-slate-200" />
+                <div className="h-72 animate-pulse rounded-[2rem] bg-slate-200" />
+            </div>
+        );
     }
 
     return (
         <div className="space-y-6">
+            {error && (
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700" role="alert">
+                    <span>{error}</span>
+                    <Button variant="outline" size="sm" onClick={() => window.location.reload()}>Try again</Button>
+                </div>
+            )}
             <div className="flex flex-col gap-6 rounded-[2rem] border border-slate-200 bg-white/95 p-6 shadow-lg md:flex-row md:items-center md:justify-between">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight">User Management</h2>

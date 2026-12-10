@@ -61,7 +61,7 @@ export default function ToursPage() {
     const [editingId, setEditingId] = useState(null);
 
     const getTourImageUrl = (image) => {
-        if (!image) return "https://placehold.co/600x400";
+        if (!image) return "/logo.png";
         if (/^https?:\/\//.test(image)) return image;
         if (image.startsWith("/uploads/")) return `${UPLOADS_HOST}${image.replace("/uploads", "")}`;
         if (image.startsWith("uploads/")) return `${UPLOADS_HOST}/${image.replace("uploads/", "")}`;
@@ -79,8 +79,8 @@ export default function ToursPage() {
             if (res.data.status) {
                 setTours(res.data.tours);
             }
-        } catch (error) {
-            console.error("Failed to fetch tours:", error);
+        } catch {
+            setTours([]);
         }
     };
 
@@ -100,8 +100,7 @@ export default function ToursPage() {
             } else {
                 alert("Failed to delete");
             }
-        } catch (error) {
-            console.error("Failed to delete tour:", error);
+        } catch {
             alert(error.response?.data?.message || "Error deleting tour");
         }
     };
@@ -168,7 +167,6 @@ export default function ToursPage() {
                 alert(res.data.message);
             }
         } catch (error) {
-            console.error(error);
             alert("Results: Failed to save tour");
         } finally {
             setLoading(false);

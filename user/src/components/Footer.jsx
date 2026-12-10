@@ -93,7 +93,7 @@ const Footer = () => {
 
             <div className="border-t border-white/10">
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-5 text-xs text-slate-400 md:flex-row md:px-10">
-                    <p>© 2025 Explore Pakistan. All rights reserved.</p>
+                    <p>© {new Date().getFullYear()} Explore Pakistan. All rights reserved.</p>
                     <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
                         <NavLink to="/policies" className="transition-colors duration-200 hover:text-accent">Privacy Policy</NavLink>
                         <NavLink to="/terms" className="transition-colors duration-200 hover:text-accent">Terms of Service</NavLink>

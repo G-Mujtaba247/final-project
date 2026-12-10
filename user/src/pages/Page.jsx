@@ -20,8 +20,7 @@ const Page = () => {
                 } else {
                     setPage(null);
                 }
-            } catch (error) {
-                console.error("Error fetching page:", error);
+            } catch {
                 setPage(null);
             } finally {
                 setLoading(false);

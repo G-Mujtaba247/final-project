@@ -68,8 +68,7 @@ export default function Contact() {
       } else {
         setSubmitMessage(response.data.message || "Failed to send message. Please try again.");
       }
-    } catch (error) {
-      console.error("Error submitting contact form:", error);
+    } catch {
       setSubmitMessage("An error occurred. Please try again later.");
     } finally {
       setIsSubmitting(false);
@@ -85,8 +84,7 @@ export default function Contact() {
         } else {
           setContactError(response.data.message || "Contact information is not available.");
         }
-      } catch (error) {
-        console.error("Error fetching contact data:", error);
+      } catch {
         setContactError("Contact information could not be loaded. Please try again later.");
       }
     };

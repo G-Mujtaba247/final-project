@@ -73,10 +73,10 @@ export default function Webpages() {
             if (response.data.status == true) {
                 setDynamicPages(response.data.webpages)
             } else {
-                console.log("Axios error")
+                return;
             }
-        } catch (error) {
-            console.log("Error: ", error)
+        } catch {
+            return;
         }
     }, [])
     useEffect(() => {
@@ -96,14 +96,14 @@ export default function Webpages() {
         try {
             if (data?._id) {
                 const response = await axios.patch(`${UPDATE_WEBPAGE}/${data._id}`, myPage);
-                response.data.status == true ? getWebpages() : console.log("Axios error")
+                response.data.status == true ? getWebpages() : null
             } else {
                 const response = await axios.post(CREATE_WEBPAGE, myPage);
-                response.data.status == true ? getWebpages() : console.log("Axios error")
+                response.data.status == true ? getWebpages() : null
             }
 
-        } catch (error) {
-            console.log("Error: ", error)
+        } catch {
+            return;
         }
         closeModal();
     };
@@ -112,9 +112,9 @@ export default function Webpages() {
         if (confirm('Are you sure you want to delete this page?')) {
             try {
                 const response = await axios.delete(`${DELETE_WEBPAGE}/${id}`);
-                response.data.status == true ? getWebpages() : console.log("Axios error")
-            } catch (error) {
-                console.log("Error: ", error)
+                response.data.status == true ? getWebpages() : null
+            } catch {
+                return;
             }
         }
     };

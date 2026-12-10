@@ -20,6 +20,7 @@ import {
 const Tour = () => {
   const [tours, setTours] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [sortBy, setSortBy] = useState("recommended");
@@ -88,6 +89,7 @@ const Tour = () => {
         }
       } catch {
         // Network error or server unreachable — use local data seamlessly
+        setError("Live availability could not be loaded. Showing featured tours instead.");
         setTours(localTours);
       } finally {
         setLoading(false);
@@ -120,10 +122,12 @@ const Tour = () => {
   if (loading) {
     return (
       <WebLayout>
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-secondary/30 border-t-secondary" />
-            <p className="mt-4 animate-pulse text-lg text-muted-foreground">Loading tours...</p>
+        <div className="mx-auto max-w-7xl px-4 py-16" role="status" aria-label="Loading tours">
+          <div className="mx-auto h-10 w-64 animate-pulse rounded-lg bg-slate-200" />
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2].map((item) => (
+              <div key={item} className="h-96 animate-pulse rounded-3xl bg-slate-200" />
+            ))}
           </div>
         </div>
       </WebLayout>
@@ -137,6 +141,12 @@ const Tour = () => {
 
       {/* ══════════════ HEADER & FILTERS ══════════════ */}
       <section>
+        {error && (
+          <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between" role="status">
+            <span>{error}</span>
+            <Button variant="outline" size="sm" onClick={() => window.location.reload()}>Retry</Button>
+          </div>
+        )}
         <h1 className="text-4xl md:text-5xl font-bold mb-3 text-center text-primary">
           Explore Our Tours
         </h1>

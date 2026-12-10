@@ -151,20 +151,6 @@ const BookTour = () => {
         setStatus({ type: "error", text: `Unexpected response: ${res.data?.message || "Please try again."}` });
       }
     } catch (err) {
-      console.error("Booking error details:", {
-        message: err.message,
-        code: err.code,
-        status: err.response?.status,
-        statusText: err.response?.statusText,
-        data: err.response?.data,
-        config: {
-          url: err.config?.url,
-          method: err.config?.method,
-          headers: err.config?.headers
-        },
-        fullError: err
-      });
-      
       // Extract error message from different error scenarios
       let errorMessage = "Error submitting booking. Please try again in moments.";
       

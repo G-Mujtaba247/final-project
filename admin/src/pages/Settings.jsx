@@ -26,8 +26,8 @@ export default function Settings() {
             try {
                 const userObj = JSON.parse(userStr);
                 setAdminProfile({ name: userObj.name || '', email: userObj.email || '' });
-            } catch (e) {
-                console.error("Could not parse user from localStorage", e);
+            } catch {
+                setAdminProfile({ name: '', email: '' });
             }
         }
     }, []);
@@ -46,8 +46,7 @@ export default function Settings() {
                         setAppLogoPreview(settingsData.applogo);
                     }
                 }
-            } catch (error) {
-                console.log("Error fetching settings:", error);
+            } catch {
                 toast.error("Failed to fetch settings");
             }
         }
@@ -107,8 +106,7 @@ export default function Settings() {
                     toast.error(response.data.message || "Failed to create settings");
                 }
             }
-        } catch (error) {
-            console.log("Error saving settings:", error);
+        } catch {
             toast.error("An error occurred while saving settings");
         }
     };
@@ -133,8 +131,7 @@ export default function Settings() {
             } else {
                 toast.error(response.data.message || "Failed to update profile");
             }
-        } catch (error) {
-            console.error("Error updating profile:", error);
+        } catch {
             toast.error("An error occurred while updating profile");
         } finally {
             setIsProfileUpdating(false);

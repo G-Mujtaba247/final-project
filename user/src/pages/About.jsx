@@ -20,8 +20,8 @@ const About = () => {
                     setAboutContent(response.data.about[0] || null)
                 }
             })
-            .catch((error) => {
-                console.error("Failed to load About page content:", error)
+            .catch(() => {
+                setAboutContent(null);
             })
         return () => {
             active = false
@@ -123,8 +123,8 @@ const About = () => {
             image: "2.jpg"
         },
         {
-            name: "John Doe",
-            review: "The tour was well-organized, and the guides were friendly and knowledgeable. Highly recommend for anyone looking for adventure!",
+            name: "Hamza Khan",
+            review: "The itinerary was thoughtfully paced, the guides were knowledgeable, and every transfer was on time. It was the perfect introduction to northern Pakistan!",
             image: "3.jpg"
         }
     ]

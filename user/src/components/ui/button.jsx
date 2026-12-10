@@ -8,6 +8,9 @@ function Button({
   variant,
   size,
   asChild = false,
+  isLoading = false,
+  disabled,
+  children,
   ...props
 }) {
   const Comp = asChild ? Slot : "button"
@@ -15,8 +18,19 @@ function Button({
   return (
     <Comp
       data-slot="button"
+      aria-busy={isLoading || undefined}
+      disabled={disabled || isLoading || undefined}
       className={cn(buttonVariants({ variant, size, className }))}
-      {...props} />
+      {...props}
+    >
+      {isLoading ? (
+        <>
+          <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent" />
+          <span className="sr-only">Loading</span>
+          {children}
+        </>
+      ) : children}
+    </Comp>
   );
 }
 

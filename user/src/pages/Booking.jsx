@@ -30,8 +30,7 @@ const Booking = () => {
         } else {
           setError(res.data.message || "Unable to load tours.");
         }
-      } catch (error) {
-        console.error("Failed to fetch tours:", error);
+      } catch {
         setError("Unable to load tours. Please try again later.");
       } finally {
         setLoading(false);

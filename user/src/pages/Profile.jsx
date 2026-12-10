@@ -33,8 +33,8 @@ const Profile = () => {
             }
           }
         }
-      } catch (error) {
-        console.error("Failed to load user data:", error);
+      } catch {
+        setMessage("Unable to load your profile.");
       } finally {
         setLoading(false);
       }
@@ -59,7 +59,6 @@ const Profile = () => {
         setMessage(res.data.message || "Update failed.");
       }
     } catch (error) {
-      console.error("Failed to update profile:", error);
       setMessage(error.response?.data?.message || "An error occurred.");
     } finally {
       setIsUpdating(false);

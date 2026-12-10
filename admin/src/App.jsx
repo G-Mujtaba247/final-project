@@ -1,6 +1,6 @@
 
-import { lazy, Suspense } from "react"
-import { Routes, Route, Navigate } from "react-router-dom"
+import { lazy, Suspense, useEffect } from "react"
+import { Routes, Route, Navigate, useLocation } from "react-router-dom"
 
 const Login = lazy(() => import("@/pages/Login"))
 const Signup = lazy(() => import("@/pages/Signup"))
@@ -16,6 +16,21 @@ const About = lazy(() => import("@/pages/cms/About"))
 const Settings = lazy(() => import("@/pages/Settings"))
 
 function App() {
+  const location = useLocation()
+  useEffect(() => {
+    const names = {
+      "/dashboard": "Admin dashboard",
+      "/dashboard/tours": "Tours",
+      "/dashboard/bookings": "Bookings",
+      "/dashboard/users": "Users",
+      "/dashboard/settings": "Settings",
+      "/dashboard/cms": "Webpages",
+      "/login": "Sign in",
+      "/signup": "Create account",
+    };
+    const name = names[location.pathname] || "Admin";
+    document.title = `${name} | Explore Pakistan Admin`;
+  }, [location.pathname]);
   return (
     <Suspense fallback={<div className="p-8 text-center">Loading page...</div>}>
       <Routes>

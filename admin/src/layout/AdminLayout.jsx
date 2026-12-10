@@ -9,7 +9,6 @@ import {
     LogOut,
     LayoutTemplate,
     Settings,
-    Search,
     Mountain
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
@@ -50,7 +49,9 @@ const Sidebar = ({ className, onClose, user, onLogout }) => {
             {/* Navigation */}
             <nav className="flex-1 p-4 space-y-1.5">
                 {navItems.map((item) => {
-                    const isActive = location.pathname === item.path;
+                    const isActive = item.path === '/dashboard'
+                        ? location.pathname === '/dashboard'
+                        : location.pathname.startsWith(item.path);
                     return (
                         <Link
                             key={item.path}
@@ -98,7 +99,6 @@ const Sidebar = ({ className, onClose, user, onLogout }) => {
 
 export default function AdminLayout() {
     const [isMobileOpen, setIsMobileOpen] = useState(false);
-    const [searchQuery, setSearchQuery] = useState("");
     const navigate = useNavigate();
     const [user] = useState(() => {
         try {
@@ -155,16 +155,6 @@ export default function AdminLayout() {
                         <div className="flex-shrink-0">
                             <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Management Portal</p>
                             <h2 className="text-base font-extrabold text-primary tracking-tight">Explore Pakistan</h2>
-                        </div>
-                        <div className="hidden sm:flex flex-1 max-w-md items-center gap-3 rounded-2xl border border-primary/10 bg-white px-4 py-2.5 shadow-sm ml-4">
-                            <Search className="h-4 w-4 text-slate-400 shrink-0" />
-                            <input
-                                type="search"
-                                value={searchQuery}
-                                onChange={(event) => setSearchQuery(event.target.value)}
-                                placeholder="Search tours, bookings, users..."
-                                className="w-full bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400"
-                            />
                         </div>
                         <Button
                             variant="outline"

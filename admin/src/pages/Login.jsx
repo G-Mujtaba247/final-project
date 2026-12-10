@@ -37,8 +37,7 @@ export default function Login() {
             } else {
                 alert(res.data.message);
             }
-        } catch (error) {
-            console.error(error);
+        } catch {
             alert("Login failed");
         } finally {
             setIsLoading(false);

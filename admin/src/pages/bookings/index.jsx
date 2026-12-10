@@ -37,8 +37,7 @@ export default function Booking() {
             if (response.data.status === true || response.data.success === true) {
                 setBookings(response.data.bookings || response.data.data || []);
             }
-        } catch (error) {
-            console.error('Error fetching bookings:', error);
+        } catch {
             toast.error('Failed to fetch bookings');
         }
     };
@@ -87,8 +86,7 @@ export default function Booking() {
                 // Revert on backend error
                 await fetchBookings();
             }
-        } catch (error) {
-            console.log("Error: ", error);
+        } catch {
             toast.error("Something went wrong");
             // Revert on network error
             await fetchBookings();
@@ -108,8 +106,7 @@ export default function Booking() {
             } else {
                 toast.error(response.data.message);
             }
-        } catch (error) {
-            console.log("Error: ", error);
+        } catch {
             toast.error("Something went wrong");
         }
     }
@@ -130,8 +127,7 @@ export default function Booking() {
             toast.success(`Successfully deleted ${selectedBookings.length} booking(s)`);
             setSelectedBookings([]);
             await fetchBookings();
-        } catch (error) {
-            console.log("Error: ", error);
+        } catch {
             toast.error("Failed to delete some bookings");
         }
     }
