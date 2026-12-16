@@ -39,7 +39,7 @@ const TourCard = ({ tour, onBookTour }) => {
   const isUpcoming = tour.status === "upcoming";
 
   const getTourImageUrl = (image) => {
-    if (!image) return "/placeholder-tour.jpg";
+    if (!image) return "/logo.png";
     if (/^https?:\/\//.test(image)) return image;
     if (image.startsWith("/uploads/")) return `${UPLOADS_HOST}${image.replace("/uploads", "")}`;
     if (image.startsWith("uploads/")) return `${UPLOADS_HOST}/${image.replace("uploads/", "")}`;
@@ -64,7 +64,8 @@ const TourCard = ({ tour, onBookTour }) => {
             loading="lazy"
             className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
             onError={(e) => {
-              e.target.src = "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=600";
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = "/logo.png";
             }}
           />
         </AspectRatio>

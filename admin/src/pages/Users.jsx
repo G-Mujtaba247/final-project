@@ -3,8 +3,7 @@ import axios from "axios";
 import { HOST } from "../resources/server-API";
 import {
     MoreHorizontal,
-    Search,
-    UserPlus
+    Search
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -34,6 +33,7 @@ import {
 } from "@/components/ui/table"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
+import { DataSkeleton, EmptyState, ErrorState } from "@/components/ui/status"
 
 export default function UsersPage() {
     const [users, setUsers] = useState([]);
@@ -66,8 +66,8 @@ export default function UsersPage() {
     if (loading) {
         return (
             <div className="space-y-6" role="status" aria-label="Loading users">
-                <div className="h-24 animate-pulse rounded-[2rem] bg-slate-200" />
-                <div className="h-72 animate-pulse rounded-[2rem] bg-slate-200" />
+                <div className="h-24 animate-pulse rounded-2xl bg-muted" />
+                <DataSkeleton rows={3} />
             </div>
         );
     }
@@ -75,10 +75,11 @@ export default function UsersPage() {
     return (
         <div className="space-y-6">
             {error && (
-                <div className="flex items-center justify-between gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700" role="alert">
-                    <span>{error}</span>
-                    <Button variant="outline" size="sm" onClick={() => window.location.reload()}>Try again</Button>
-                </div>
+                <ErrorState
+                    title="Users could not be loaded"
+                    description={error}
+                    onRetry={() => window.location.reload()}
+                />
             )}
             <div className="flex flex-col gap-6 rounded-[2rem] border border-slate-200 bg-white/95 p-6 shadow-lg md:flex-row md:items-center md:justify-between">
                 <div>
@@ -96,10 +97,6 @@ export default function UsersPage() {
                             onChange={(e) => setFilter(e.target.value)}
                         />
                     </div>
-                    <Button variant="secondary" className="w-full sm:w-auto">
-                        <UserPlus className="mr-2 h-4 w-4" />
-                        Add User
-                    </Button>
                 </div>
             </div>
 
@@ -128,7 +125,12 @@ export default function UsersPage() {
                             {filteredUsers.length === 0 ? (
                                 <TableRow>
                                     <TableCell colSpan={5} className="text-center py-8 text-slate-500">
-                                        No users found.
+                                        <EmptyState
+                                            title={filter ? "No matching users" : "No users yet"}
+                                            description={filter ? "Try another name or email address." : "Registered users will appear here."}
+                                            action={filter ? () => setFilter("") : undefined}
+                                            actionLabel={filter ? "Clear search" : undefined}
+                                        />
                                     </TableCell>
                                 </TableRow>
                             ) : (
