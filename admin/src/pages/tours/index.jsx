@@ -43,6 +43,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog"
+import { DataSkeleton, EmptyState, ErrorState } from "@/components/ui/status"
 
 export default function ToursPage() {
     const [tours, setTours] = useState([]);
@@ -57,6 +58,8 @@ export default function ToursPage() {
         image: null
     });
     const [loading, setLoading] = useState(false);
+    const [fetchLoading, setFetchLoading] = useState(true);
+    const [fetchError, setFetchError] = useState("");
 
     const [editingId, setEditingId] = useState(null);
 
@@ -70,6 +73,8 @@ export default function ToursPage() {
 
     const fetchTours = async () => {
         try {
+            setFetchLoading(true);
+            setFetchError("");
             const token = localStorage.getItem("token");
             // Note: getAllTours in backend requires authMiddleware but returns public data usually. 
             // We send token just in case.
@@ -78,9 +83,14 @@ export default function ToursPage() {
             });
             if (res.data.status) {
                 setTours(res.data.tours);
+            } else {
+                setFetchError(res.data.message || "Unable to load tours.");
             }
         } catch {
             setTours([]);
+            setFetchError("Unable to load tours. Check your connection and try again.");
+        } finally {
+            setFetchLoading(false);
         }
     };
 
@@ -297,6 +307,15 @@ export default function ToursPage() {
                     </DialogContent>
                 </Dialog>
             </div>
+            {fetchLoading ? (
+                <DataSkeleton rows={4} />
+            ) : fetchError ? (
+                <ErrorState
+                    title="Tours could not be loaded"
+                    description={fetchError}
+                    onRetry={fetchTours}
+                />
+            ) : (
             <Card>
                 <CardHeader>
                     <CardTitle>Tours</CardTitle>
@@ -319,7 +338,16 @@ export default function ToursPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {tours.map((tour) => (
+                            {tours.length === 0 ? (
+                                <TableRow>
+                                    <TableCell colSpan={4} className="p-0">
+                                        <EmptyState
+                                            title="No tours yet"
+                                            description="Add the first tour package to make it available for travelers."
+                                        />
+                                    </TableCell>
+                                </TableRow>
+                            ) : tours.map((tour) => (
                                 <TableRow key={tour._id}>
                                     <TableCell className="hidden sm:table-cell">
                                         <img
@@ -362,6 +390,7 @@ export default function ToursPage() {
                     </div>
                 </CardFooter>
             </Card>
+            )}
         </>
     )
 }

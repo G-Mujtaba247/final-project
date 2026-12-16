@@ -11,6 +11,7 @@ import axios from "axios";
 import { useNavigate } from "react-router";
 
 import TourCard from "../components/TourCard";
+import { EmptyState } from "../components/ui/status";
 import {
   toursData as localTours,
 } from "../data/tours";
@@ -113,10 +114,7 @@ const Tour = () => {
 
   /** Empty-state component for reuse across sections */
   const EmptySection = ({ message, sub }) => (
-    <div className="text-center py-12">
-      <p className="text-gray-500 text-lg">{message}</p>
-      <p className="text-gray-400 mt-2">{sub}</p>
-    </div>
+    <EmptyState title={message} description={sub} />
   );
 
   if (loading) {

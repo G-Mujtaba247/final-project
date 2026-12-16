@@ -120,3 +120,42 @@
 3. Complete CMS data persistence and remove remaining static editor seed data where production content should come from the API.
 4. Add pagination and server-side sorting/filtering for large booking, user, and tour lists.
 5. Run a WCAG contrast and landmark audit using an automated accessibility scanner and manual keyboard testing.
+
+## Final implementation update
+
+### Phase 1 additions
+- Expanded both app token sets with 4/8px-based spacing, typography scale, named breakpoints, and existing transition/z-index/content-width values.
+- Kept the existing green, forest, and gold brand palette in place.
+
+### Phase 2 additions
+- Added shared `DataSkeleton`, `EmptyState`, and `ErrorState` components to both frontend apps.
+- Applied those states to the admin users, bookings, and tours data views.
+- Replaced the public tours list's duplicate empty markup with the shared public empty state.
+- Removed the nonfunctional "Add User" control.
+
+### Phase 3 additions
+- Added loading/error/success/empty behavior to the admin booking and tour screens.
+- Preserved existing routes and data contracts.
+
+### Phase 4 additions
+- Replaced the tour-card placeholder image fallback and external fallback with the local brand logo.
+- Corrected the dashboard revenue hint to describe cancelled bookings being excluded.
+- Removed the duplicated admin viewport declaration.
+
+### Verification
+- Public app: lint passed and production build passed.
+- Admin app: lint passed with no warnings after the unused directive cleanup; production build passed.
+- Server test script remains an explicit placeholder.
+
+### Actual touched files
+- `user/src/index.css`
+- `user/src/components/TourCard.jsx`
+- `user/src/pages/Tours.jsx`
+- `user/src/components/ui/status.jsx`
+- `admin/index.html`
+- `admin/src/index.css`
+- `admin/src/pages/Users.jsx`
+- `admin/src/pages/Dashboard.jsx`
+- `admin/src/pages/bookings/index.jsx`
+- `admin/src/pages/tours/index.jsx`
+- `admin/src/components/ui/status.jsx`

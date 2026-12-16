@@ -23,28 +23,36 @@ import axios from 'axios';
 import { ALL_BOOKINGS, DELETE_BOOKING, UPDATE_BOOKING } from '@/resources/server-API';
 import moment from 'moment';
 import { toast } from 'sonner';
+import { DataSkeleton, EmptyState, ErrorState } from '@/components/ui/status';
 
 export default function Booking() {
     const [bookings, setBookings] = useState([]);
     const [selectedBookings, setSelectedBookings] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     const fetchBookings = async () => {
         try {
+            setLoading(true);
+            setError("");
             const token = localStorage.getItem("token");
             const response = await axios.get(ALL_BOOKINGS, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             if (response.data.status === true || response.data.success === true) {
                 setBookings(response.data.bookings || response.data.data || []);
+            } else {
+                setError(response.data.message || "Unable to load bookings.");
             }
         } catch {
+            setError("Unable to load bookings. Check your connection and try again.");
             toast.error('Failed to fetch bookings');
+        } finally {
+            setLoading(false);
         }
     };
 
     useEffect(() => {
-        // The state update occurs only after the asynchronous network response.
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         fetchBookings();
     }, []);
 
@@ -139,6 +147,17 @@ export default function Booking() {
                 <p className="text-muted-foreground">Manage customer tour bookings and reservations.</p>
             </div>
 
+            {loading ? (
+                <DataSkeleton rows={4} />
+            ) : error ? (
+                <ErrorState
+                    title="Bookings could not be loaded"
+                    description={error}
+                    onRetry={fetchBookings}
+                />
+            ) : null}
+
+            {!loading && !error && (
             <div className="grid gap-6">
                 <Card>
                     <CardHeader>
@@ -251,7 +270,10 @@ export default function Booking() {
                                         :
                                         <TableRow>
                                             <TableCell colSpan={6} className="h-24 text-center">
-                                                No bookings found.
+                                                    <EmptyState
+                                                        title="No bookings found"
+                                                        description="New customer reservations will appear here."
+                                                    />
                                             </TableCell>
                                         </TableRow>
                                 }
@@ -260,6 +282,7 @@ export default function Booking() {
                     </CardContent>
                 </Card>
             </div>
+            )}
         </div>
     );
 }

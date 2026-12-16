@@ -99,7 +99,7 @@ export default function Dashboard() {
         {
             title: "Total Revenue",
             value: `PKR ${totalRevenue.toLocaleString()}`,
-            hint: "Confirmed bookings only",
+            hint: "Cancelled bookings excluded",
             icon: DollarSign,
         },
         {
