@@ -1,5 +1,34 @@
 # Explore Pakistan — Professional Polish Audit
 
+## Verification of previous pass
+
+Verified on the `feat/ui-elegance` branch against `main` and the current worktree on 2026-12-31:
+
+- `git diff --name-only main...HEAD` is empty before this pass, so the previous audit's claimed files and fixes are not reproducible as committed changes on the feature branch.
+- **Skip link:** present in the public navbar and targets `#main-content`.
+- **Dynamic titles:** public route titles are set by `ScrollToTop`; admin route titles are set by `App`.
+- **Dynamic year:** present in the public footer.
+- **John Doe removal:** no `John Doe` occurrence remains.
+- **Console log removal:** no `console.log` occurrence remains in `user/src` or `admin/src`.
+- **Nested nav state:** the admin sidebar derives active state from `location.pathname`, including nested dashboard routes.
+- **Browser alert/confirm:** **not fully verified/fixed.** Current code still uses browser alerts/confirms in public auth flows and admin tours, bookings, users, CMS, and login.
+- **Tour API fallback:** **partly unresolved at verification start.** The public tours page imported and displayed local tour data on API failure or an unexpected response. This pass removes that fallback and adds a retryable error state.
+- **Mobile tables:** tables have partial responsive treatment, but admin tables are not consistently presented as mobile cards.
+- **Admin sidebar width:** remains fixed at `17rem` on desktop.
+- **Form label/error semantics:** shared labels exist, but several forms lack associated help/error text and `aria-invalid`.
+- **Contrast:** no automated WCAG contrast measurement is recorded; manual contrast review is still required.
+- **Heading order:** varies across pages and is not globally consistent.
+- **Date/currency formatting:** some PKR/date formatting is shared by convention, but formatting is not centralized across both apps.
+
+### Verification status for this pass
+
+- Added persisted light/dark themes and theme toggles in both apps.
+- Added Playfair Display and Inter typography tokens and updated both app fonts.
+- Added a destination/date/travelers search bar to the public hero and wired it to Tours query parameters.
+- Removed public tour fallback data from API failures and added an explicit Retry error state.
+- Public and admin lint/build validation is pending after the current edits.
+- Browser screenshots at 360px, 768px, and 1280px are pending because no shared browser page was available.
+
 ## Phase 0 findings
 
 ### Product and architecture
