@@ -26,7 +26,8 @@ Verified on the `feat/ui-elegance` branch against `main` and the current worktre
 - Added Playfair Display and Inter typography tokens and updated both app fonts.
 - Added a destination/date/travelers search bar to the public hero and wired it to Tours query parameters.
 - Removed public tour fallback data from API failures and added an explicit Retry error state.
-- Public and admin lint/build validation is pending after the current edits.
+- Public app: `npm run lint` passed and `npm run build` passed.
+- Admin app: `npm run lint` passed and `npm run build` passed.
 - Browser screenshots at 360px, 768px, and 1280px are pending because no shared browser page was available.
 
 ## Phase 0 findings
