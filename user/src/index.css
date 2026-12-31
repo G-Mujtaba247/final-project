@@ -76,10 +76,29 @@
   --breakpoint-xl: 80rem;
 }
 
+:root[data-theme="dark"] {
+  --brand-primary: #79d8b1;
+  --brand-primary-foreground: #09271f;
+  --brand-secondary: #43b98a;
+  --brand-secondary-foreground: #061e17;
+  --brand-accent: #efc76f;
+  --brand-accent-foreground: #1f1607;
+  --surface-background: #091713;
+  --surface-card: #10251f;
+  --surface-muted: #18352c;
+  --text-primary: #f5faf7;
+  --text-secondary: #bed0c7;
+  --text-muted: #91a99f;
+  --border-default: #29473d;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.24);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.28);
+  --shadow-lg: 0 18px 48px rgb(0 0 0 / 0.34);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    font-family: "Inter", "Segoe UI", sans-serif;
     overflow-x: hidden;
   }
 
@@ -91,7 +110,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Outfit", "Segoe UI", sans-serif;
+    font-family: "Playfair Display", Georgia, serif;
     letter-spacing: -0.03em;
   }
 
