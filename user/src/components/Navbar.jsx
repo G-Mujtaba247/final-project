@@ -11,6 +11,7 @@ import { Button } from "./ui/button";
 import { Menu, X } from "lucide-react";
 import axios from "axios";
 import { GET_WEBPAGES } from "../resources/server-API";
+import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { to: "/", label: "Home" },
@@ -139,6 +140,7 @@ const Navbar = () => {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           {!user ? (
             <>
               <Button
@@ -173,6 +175,9 @@ const Navbar = () => {
         >
           {open ? <X size={26} /> : <Menu size={26} />}
         </button>
+        <div className="md:hidden">
+          <ThemeToggle />
+        </div>
       </div>
 
       {open && (

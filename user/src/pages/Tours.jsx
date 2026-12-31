@@ -8,21 +8,19 @@ import { Badge } from "@/components/ui/badge";
 import WebLayout from "../layout/WebLayout";
 import { GET_TOURS, UPLOADS_HOST } from "../resources/server-API";
 import axios from "axios";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 
 import TourCard from "../components/TourCard";
-import { EmptyState } from "../components/ui/status";
-import {
-  toursData as localTours,
-} from "../data/tours";
+import { EmptyState, ErrorState } from "../components/ui/status";
 
 // ------------------ COMPONENT ------------------
 
 const Tour = () => {
+  const [searchParams] = useSearchParams();
   const [tours, setTours] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("destination") || "");
   const [statusFilter, setStatusFilter] = useState("all");
   const [sortBy, setSortBy] = useState("recommended");
   const navigate = useNavigate();
@@ -81,17 +79,18 @@ const Tour = () => {
   useEffect(() => {
     const fetchTours = async () => {
       try {
+        setLoading(true);
+        setError("");
         const response = await axios.get(GET_TOURS);
-        if (response.data.status && Array.isArray(response.data.tours) && response.data.tours.length > 0) {
+        if (response.data.status && Array.isArray(response.data.tours)) {
           setTours(response.data.tours);
         } else {
-          // API returned empty or unexpected — use local data
-          setTours(localTours);
+          setTours([]);
+          setError(response.data.message || "Live tour availability could not be loaded.");
         }
       } catch {
-        // Network error or server unreachable — use local data seamlessly
-        setError("Live availability could not be loaded. Showing featured tours instead.");
-        setTours(localTours);
+        setTours([]);
+        setError("Live tour availability could not be loaded. Please try again.");
       } finally {
         setLoading(false);
       }
@@ -99,6 +98,25 @@ const Tour = () => {
 
     fetchTours();
   }, []);
+
+  const retryTours = () => {
+    setLoading(true);
+    setError("");
+    axios.get(GET_TOURS)
+      .then((response) => {
+        if (response.data.status && Array.isArray(response.data.tours)) {
+          setTours(response.data.tours);
+        } else {
+          setTours([]);
+          setError(response.data.message || "Live tour availability could not be loaded.");
+        }
+      })
+      .catch(() => {
+        setTours([]);
+        setError("Live tour availability could not be loaded. Please try again.");
+      })
+      .finally(() => setLoading(false));
+  };
 
   /** Shared book-tour handler */
   const handleBookTour = (selectedTour) =>
@@ -140,9 +158,12 @@ const Tour = () => {
       {/* ══════════════ HEADER & FILTERS ══════════════ */}
       <section>
         {error && (
-          <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between" role="status">
-            <span>{error}</span>
-            <Button variant="outline" size="sm" onClick={() => window.location.reload()}>Retry</Button>
+          <div className="mb-6">
+            <ErrorState
+              title="Tours could not be loaded"
+              description={error}
+              onRetry={retryTours}
+            />
           </div>
         )}
         <h1 className="text-4xl md:text-5xl font-bold mb-3 text-center text-primary">

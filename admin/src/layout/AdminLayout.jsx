@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navItems = [
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -156,9 +157,10 @@ export default function AdminLayout() {
                             <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Management Portal</p>
                             <h2 className="text-base font-extrabold text-primary tracking-tight">Explore Pakistan</h2>
                         </div>
+                        <ThemeToggle className="ml-auto" />
                         <Button
                             variant="outline"
-                            className="hidden sm:inline-flex ml-auto rounded-xl font-semibold border-primary/10 hover:bg-secondary/10 hover:text-primary transition-all cursor-pointer"
+                            className="hidden sm:inline-flex rounded-xl font-semibold border-primary/10 hover:bg-secondary/10 hover:text-primary transition-all cursor-pointer"
                             onClick={() => navigate('/dashboard/settings')}
                         >
                             <Settings className="w-4 h-4 mr-1.5" /> Settings

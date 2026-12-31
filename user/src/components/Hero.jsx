@@ -1,10 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from "./ui/button";
 import { useNavigate } from "react-router";
 import { Search, Compass, ArrowRight } from "lucide-react";
 
 const Hero = () => {
   const navigate = useNavigate();
+  const [search, setSearch] = useState({ destination: "", date: "", travelers: "2" });
+
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const params = new URLSearchParams();
+    if (search.destination.trim()) params.set("destination", search.destination.trim());
+    if (search.date) params.set("date", search.date);
+    params.set("travelers", search.travelers);
+    navigate(`/tours${params.toString() ? `?${params.toString()}` : ""}`);
+  };
 
   return (
     <div className="relative flex min-h-[88vh] w-full items-center justify-center overflow-hidden">
@@ -40,6 +50,45 @@ const Hero = () => {
         <p className="max-w-3xl text-base leading-relaxed text-slate-100 md:text-xl">
           Experience the snow-capped peaks of Hunza, the lakes of Skardu, and the heritage of Lahore with handcrafted tours designed for modern explorers.
         </p>
+
+        <form
+          onSubmit={submitSearch}
+          className="grid w-full max-w-4xl gap-3 rounded-2xl border border-white/20 bg-white/95 p-3 text-left shadow-2xl backdrop-blur-xl sm:grid-cols-[1.4fr_1fr_0.8fr_auto]"
+        >
+          <label className="min-w-0">
+            <span className="sr-only">Destination</span>
+            <input
+              value={search.destination}
+              onChange={(event) => setSearch((current) => ({ ...current, destination: event.target.value }))}
+              placeholder="Where would you like to go?"
+              className="h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20"
+            />
+          </label>
+          <label>
+            <span className="sr-only">Departure date</span>
+            <input
+              type="date"
+              value={search.date}
+              onChange={(event) => setSearch((current) => ({ ...current, date: event.target.value }))}
+              className="h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20"
+            />
+          </label>
+          <label>
+            <span className="sr-only">Travelers</span>
+            <select
+              value={search.travelers}
+              onChange={(event) => setSearch((current) => ({ ...current, travelers: event.target.value }))}
+              className="h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-900 outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/20"
+            >
+              {[1, 2, 3, 4, 5, 6].map((count) => (
+                <option key={count} value={count}>{count} traveler{count > 1 ? "s" : ""}</option>
+              ))}
+            </select>
+          </label>
+          <Button type="submit" className="h-12 rounded-xl bg-primary px-6 text-sm font-semibold text-white hover:bg-secondary">
+            <Search className="mr-2 h-4 w-4" /> Find tours
+          </Button>
+        </form>
 
         <div className="flex w-full max-w-lg flex-col gap-4 sm:flex-row sm:justify-center">
           <Button
